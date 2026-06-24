@@ -12,15 +12,15 @@ interface Planet3DProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
-const planetTextures = {
-  Mercury: "https://images.unsplash.com/photo-1649796877686-847d6bdeea6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdyYXklMjByb2NrJTIwdGV4dHVyZXxlbnwxfHx8fDE3NTcyMDQ2NjF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-  Venus: "https://images.unsplash.com/photo-1702367424127-350c84765f8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHllbGxvdyUyMGNsb3VkJTIwdGV4dHVyZXxlbnwxfHx8fDE3NTcyMDQ2Njl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-  Earth: "https://images.unsplash.com/photo-1756149701711-d53da2997c6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJsdWUlMjB3YXRlciUyMHRleHR1cmV8ZW58MXx8fHwxNzU3MjA0NjY0fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-  Mars: "https://images.unsplash.com/photo-1671494685095-68b5c92963e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHJlZCUyMHRleHR1cmUlMjBzdXJmYWNlfGVufDF8fHx8MTc1NzIwNDY1OXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-  Jupiter: "https://images.unsplash.com/photo-1741704751482-f5b862e86ba8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMG9yYW5nZSUyMHN3aXJsJTIwdGV4dHVyZXxlbnwxfHx8fDE3NTcyMDQ2NjZ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-  Saturn: "https://images.unsplash.com/photo-1576792229794-c0a357af4e9a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdvbGRlbiUyMHllbGxvdyUyMHRleHR1cmV8ZW58MXx8fHwxNzU3MjA0NjcyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-  Uranus: "https://images.unsplash.com/photo-1656699732481-d9b3210fd9c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGljZSUyMGJsdWUlMjB0ZXh0dXJlfGVufDF8fHx8MTc1NzIwNDY3NHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-  Neptune: "https://images.unsplash.com/photo-1661027983364-c4d90671b1d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRlZXAlMjBibHVlJTIwdGV4dHVyZXxlbnwxfHx8fDE3NTcyMDQ2Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+const planetGradients = {
+  Mercury: "radial-gradient(circle at 50% 50%, #d1d5db 0%, #9ca3af 50%, #4b5563 100%)",
+  Venus: "linear-gradient(135deg, #fef08a 0%, #facc15 40%, #ea580c 100%)",
+  Earth: "radial-gradient(circle at 40% 40%, #22c55e 0%, #3b82f6 40%, #1d4ed8 100%)",
+  Mars: "radial-gradient(circle at 50% 50%, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%)",
+  Jupiter: "linear-gradient(160deg, #f97316 0%, #d97706 20%, #fcd34d 40%, #ea580c 60%, #b45309 80%, #f97316 100%)",
+  Saturn: "linear-gradient(160deg, #fde047 0%, #fbbf24 30%, #f59e0b 60%, #fde047 100%)",
+  Uranus: "linear-gradient(90deg, #67e8f9 0%, #22d3ee 50%, #06b6d4 100%)",
+  Neptune: "radial-gradient(circle at 60% 60%, #3b82f6 0%, #2563eb 40%, #1e3a8a 100%)"
 };
 
 export function Planet3D({ planet, isActive, transitionDirection = 'none', size = 'lg' }: Planet3DProps) {
@@ -50,7 +50,7 @@ export function Planet3D({ planet, isActive, transitionDirection = 'none', size 
     return isVisible ? 'translate-x-0 opacity-100 scale-100' : 'scale-95 opacity-0';
   };
 
-  const planetTexture = planetTextures[planet.name as keyof typeof planetTextures];
+  const planetGradient = planetGradients[planet.name as keyof typeof planetGradients] || "linear-gradient(45deg, #9ca3af, #4b5563)";
 
   return (
     <div className="relative perspective-1000">
@@ -64,9 +64,9 @@ export function Planet3D({ planet, isActive, transitionDirection = 'none', size 
           background: `
             radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 50%),
             radial-gradient(circle at 70% 70%, rgba(0,0,0,0.4), transparent 50%),
-            ${planetTexture ? `url(${planetTexture})` : `linear-gradient(45deg, ${planet.gradientFrom.replace('from-', '')}, ${planet.gradientTo.replace('to-', '')})`}
+            ${planetGradient}
           `,
-          backgroundSize: planetTexture ? 'cover' : 'auto',
+          backgroundSize: '100% 100%',
           backgroundPosition: 'center',
           backgroundBlendMode: 'overlay, multiply, normal',
           boxShadow: `
