@@ -7,7 +7,7 @@ import { DaySwitcherDashboard } from "./components/DaySwitcherDashboard";
 import { ProfileSettings } from "./components/ProfileSettings";
 import { CosmicBackground } from "./components/CosmicBackground";
 import { BottomNavigation, useShowBottomNav } from "./components/BottomNavigation";
-import exampleImage from "figma:asset/9a4ff528c7b643900504a960a8d17693659aab9e.png";
+import exampleImage from "./assets/9a4ff528c7b643900504a960a8d17693659aab9e.png";
 
 export type Screen =
   | "welcome"
